@@ -240,6 +240,20 @@ onAuthStateChanged(auth, (user) => {
   else { loginBox.style.display = "block"; dashBox.style.display = "none"; }
 });
 </script>
+<!-- إعدادات الموقع -->
+<div id="siteSettings" style="display:none;padding:20px;background:#eaf6ff">
+  <h2>إعدادات الموقع</h2>
+  <label>اسم الشركة</label>
+  <input id="siteName" type="text" placeholder="MSK">
 
+  <label>رقم واتساب</label>
+  <input id="siteWhatsApp" type="text" placeholder="201xxxxxxxxx">
+
+  <label>رابط فيسبوك</label>
+  <input id="siteFacebook" type="url" placeholder="https://facebook.com/">
+
+  <button class="btn" id="saveSiteSettings">حفظ الإعدادات</button>
+  <p id="settingsMsg"></p>
+</div>
 </body>
 </html>
