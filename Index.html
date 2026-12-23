@@ -1,0 +1,245 @@
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSK للتكييف والتبريد والصيانة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial,sans-serif}
+body{background:#fff;color:#12324a;line-height:1.7}
+#splash{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .circle{width:210px;height:210px;border-radius:50%;border:6px solid #1e90ff;display:flex;align-items:center;justify-content:center;background:#eaf6ff}
+#splash .txt{font-size:54px;font-weight:bold;color:#1565c0}
+#splash .snow{font-size:42px;color:#4fc3f7;margin-top:14px}
+#splash p{margin-top:8px;color:#1565c0;font-size:18px;text-align:center;padding:0 20px}
+header{background:#fff;box-shadow:0 2px 10px rgba(30,144,255,.15);position:sticky;top:0;z-index:50;padding:10px 12px}
+.logoRow{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:8px}
+.logoText{font-size:30px;font-weight:bold;color:#1565c0}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav a{background:#e3f4ff;color:#0d47a1;text-decoration:none;padding:9px 14px;border-radius:12px;font-size:15px;border:1px solid #b9e2fb}
+section{padding:28px 16px;max-width:900px;margin:auto}
+h2{color:#1565c0;margin-bottom:14px;text-align:center}
+.hero{background:linear-gradient(180deg,#e8f6ff,#fff);text-align:center;padding:40px 16px}
+.hero h1{color:#1565c0;font-size:26px;margin-bottom:10px}
+.btn{display:inline-block;background:#1e90ff;color:#fff;border:none;padding:13px 26px;border-radius:14px;font-size:17px;cursor:pointer;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:#f1faff;border:1px solid #cdeafc;border-radius:16px;padding:18px;text-align:center}
+.card b{display:block;color:#1565c0;margin-bottom:6px}
+#booking input,#booking select,#booking textarea{background:#e3f4ff;color:#12324a;border:1px solid #b9e2fb;border-radius:12px;padding:13px;font-size:16px;width:100%}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="circle"><span class="txt">MSK</span></div>
+  <div class="snow">❄</div>
+  <p>خبرة أكثر من 15 عامًا في خدمتكم</p>
+</div>
+
+<header>
+  <div class="logoRow"><span class="logoText">MSK</span><span style="color:#4fc3f7;font-size:22px">❄</span></div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#services">خدماتنا</a>
+    <a href="#devices">أجهزة الصيانة</a>
+    <a href="#brands">الماركات</a>
+    <a href="#booking">حجز الصيانة</a>
+    <a href="#contact">تواصل معنا</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>MSK للتكييف والتبريد والصيانة</h1>
+  <p>مركز معتمد لصيانة الأجهزة المنزلية وإصلاح جميع الأعطال</p>
+  <p>خبرة أكثر من 15 عامًا • مهندسون متخصصون خريجو السيليزيان دون بوسكو</p>
+  <button class="btn" onclick="location.hash='#booking'">احجز الآن</button>
+</div>
+
+<section id="services">
+  <h2>خدماتنا</h2>
+  <div class="cards">
+    <div class="card"><b>الثلاجات والديب فريزر</b>صيانة وإصلاح جميع الأعطال</div>
+    <div class="card"><b>التكييفات</b>تكييفات عادية وسنترال</div>
+    <div class="card"><b>الغسالات الأوتوماتيك</b>صيانة وإصلاح</div>
+    <div class="card"><b>الميكروويف والأفران</b>صيانة وإصلاح</div>
+  </div>
+</section>
+
+<section id="devices">
+  <h2>أجهزة الصيانة</h2>
+  <div class="cards">
+    <div class="card">تلاجة</div>
+    <div class="card">ديب فريزر</div>
+    <div class="card">تكييف سبليت</div>
+    <div class="card">تكييف سنترال</div>
+    <div class="card">غسالة أوتوماتيك</div>
+    <div class="card">ميكروويف</div>
+    <div class="card">فرن</div>
+  </div>
+</section>
+
+<section id="brands">
+  <h2>الماركات</h2>
+  <div class="cards">
+    <div class="card"><b>LG</b></div>
+    <div class="card"><b>Sharp</b></div>
+    <div class="card"><b>Toshiba</b></div>
+    <div class="card"><b>Carrier</b></div>
+    <div class="card"><b>Alaska</b></div>
+    <div class="card"><b>White Point</b></div>
+  </div>
+  <p style="text-align:center;margin-top:12px">نخدم القاهرة والجيزة فقط</p>
+</section>
+
+<section id="booking">
+  <h2>حجز الصيانة</h2>
+  <form id="bookForm" style="display:grid;gap:12px">
+    <input id="cName" placeholder="الاسم" required>
+    <input id="cPhone" type="tel" placeholder="رقم الموبايل" required>
+    <input id="cAddress" placeholder="العنوان (القاهرة أو الجيزة)" required>
+    <select id="cDevice" required>
+      <option value="">نوع الجهاز</option>
+      <option>تلاجة</option>
+      <option>ديب فريزر</option>
+      <option>تكييف سبليت</option>
+      <option>تكييف سنترال</option>
+      <option>غسالة أوتوماتيك</option>
+      <option>ميكروويف</option>
+      <option>فرن</option>
+    </select>
+    <select id="cBrand" required>
+      <option value="">الماركة</option>
+      <option>LG</option>
+      <option>Sharp</option>
+      <option>Toshiba</option>
+      <option>Carrier</option>
+      <option>Alaska</option>
+      <option>White Point</option>
+      <option>أخرى</option>
+    </select>
+    <input id="cDate" type="datetime-local" required>
+    <textarea id="cFault" rows="3" placeholder="اوصف العطل" required></textarea>
+    <button class="btn" type="submit">احجز الآن</button>
+  </form>
+  <p id="bookMsg" style="text-align:center;margin-top:12px;color:#1565c0"></p>
+</section>
+
+<section id="contact">
+  <h2>تواصل معنا</h2>
+  <p style="text-align:center">نخدم القاهرة والجيزة</p>
+  <p style="text-align:center"><a href="https://wa.me/201228654534" style="color:#1565c0">تواصل معنا على واتساب</a></p>
+</section>
+
+<div style="text-align:center;padding:20px">
+  <a href="#" id="openAdmin" style="color:#9bb7cc;font-size:13px;text-decoration:none">إدارة</a>
+</div>
+
+<div id="adminPanel" style="display:none;position:fixed;inset:0;background:#fff;z-index:9000;overflow:auto;padding:16px">
+  <button class="btn" id="closeAdmin" style="margin:0 0 12px">إغلاق</button>
+  <div id="loginBox">
+    <h2>دخول الإدارة</h2>
+    <input id="admEmail" type="email" placeholder="الإيميل" style="width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;font-size:16px">
+    <input id="admPass" type="password" placeholder="كلمة السر" style="width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;font-size:16px">
+    <button class="btn" id="admLogin">دخول</button>
+    <p id="admMsg" style="color:#c62828;margin-top:8px"></p>
+  </div>
+  <div id="dashBox" style="display:none">
+    <h2>الحجوزات</h2>
+    <button class="btn" id="admLogout" style="margin:0 0 12px;background:#78909c">تسجيل خروج</button>
+    <div id="bookingsList"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, serverTimestamp, getDocs, doc, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const cfg = {
+  apiKey: "AIzaSyAA6G8EOBAWKO-Y8Q1WHPUSRXAXgMzScZU",
+  authDomain: "msk-home.firebaseapp.com",
+  projectId: "msk-home",
+  storageBucket: "msk-home.firebasestorage.app",
+  messagingSenderId: "19824003645",
+  appId: "1:19824003645:web:d88a0b3f79517e29c2f854"
+};
+const app = initializeApp(cfg);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.addEventListener("load", () => {
+  setTimeout(() => document.getElementById("splash").classList.add("hide"), 1800);
+});
+
+document.getElementById("bookForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const m = document.getElementById("bookMsg");
+  m.textContent = "جاري إرسال الطلب...";
+  try {
+    await addDoc(collection(db, "bookings"), {
+      name: cName.value, phone: cPhone.value, address: cAddress.value,
+      device: cDevice.value, brand: cBrand.value, preferredTime: cDate.value,
+      fault: cFault.value, status: "جديد", createdAt: serverTimestamp()
+    });
+    m.innerHTML = "تم استلام طلبك، هنتصل بيك قريب. للتواصل السريع: 01228654534 — <a href='https://wa.me/201228654534'>واتساب</a>";
+    e.target.reset();
+  } catch (err) {
+    m.textContent = "حصلت مشكلة، حاول تاني.";
+    console.error(err);
+  }
+});
+
+const panel = document.getElementById("adminPanel");
+const loginBox = document.getElementById("loginBox");
+const dashBox = document.getElementById("dashBox");
+const msg = document.getElementById("admMsg");
+
+document.getElementById("openAdmin").onclick = (e) => { e.preventDefault(); panel.style.display = "block"; };
+document.getElementById("closeAdmin").onclick = () => { panel.style.display = "none"; };
+document.getElementById("admLogin").onclick = async () => {
+  msg.textContent = "";
+  try { await signInWithEmailAndPassword(auth, admEmail.value.trim(), admPass.value); }
+  catch (err) { msg.textContent = "الإيميل أو كلمة السر غلط"; }
+};
+document.getElementById("admLogout").onclick = () => signOut(auth);
+
+async function loadBookings() {
+  const list = document.getElementById("bookingsList");
+  list.innerHTML = "جاري التحميل...";
+  try {
+    const snap = await getDocs(query(collection(db, "bookings"), orderBy("createdAt", "desc")));
+    if (snap.empty) { list.innerHTML = "مفيش حجوزات لسه"; return; }
+    list.innerHTML = "";
+    snap.forEach((d) => {
+      const b = d.data();
+      const card = document.createElement("div");
+      card.style.cssText = "background:#f1faff;border:1px solid #cdeafc;border-radius:14px;padding:14px;margin-bottom:12px;color:#12324a";
+      card.innerHTML =
+        "<b>" + (b.name || "") + "</b> — " + (b.phone || "") + "<br>" +
+        "الجهاز: " + (b.device || "") + " (" + (b.brand || "") + ")<br>" +
+        "العنوان: " + (b.address || "") + "<br>" +
+        "الموعد: " + (b.preferredTime || "") + "<br>" +
+        "العطل: " + (b.fault || "") + "<br>" +
+        "الحالة: <select data-id='" + d.id + "' style='background:#e3f4ff;color:#12324a;border-radius:8px;padding:6px'>" +
+        ["جديد","تم الاتصال","تم الحجز","تمت الصيانة","ملغي"].map(s => "<option" + (s === b.status ? " selected" : "") + ">" + s + "</option>").join("") +
+        "</select> <a href='tel:" + (b.phone || "") + "' style='color:#1565c0'>اتصال</a>";
+      list.appendChild(card);
+    });
+    list.querySelectorAll("select").forEach((sel) => {
+      sel.onchange = async () => { await updateDoc(doc(db, "bookings", sel.dataset.id), { status: sel.value }); };
+    });
+  } catch (err) {
+    list.innerHTML = "مش مصرح لك تشوف الحجوزات";
+    console.error(err);
+  }
+}
+
+onAuthStateChanged(auth, (user) => {
+  if (user) { loginBox.style.display = "none"; dashBox.style.display = "block"; loadBookings(); }
+  else { loginBox.style.display = "block"; dashBox.style.display = "none"; }
+});
+</script>
+
+</body>
+</html>
