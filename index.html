@@ -64,7 +64,7 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
 
 <section id="services">
   <h2>خدماتنا</h2>
-  <div class="cards">
+  <div id="servicesGrid" class="cards">
     <div class="card"><b>الثلاجات والديب فريزر</b>صيانة وإصلاح جميع الأعطال</div>
     <div class="card"><b>التكييفات</b>تكييفات عادية وسنترال</div>
     <div class="card"><b>الغسالات الأوتوماتيك</b>صيانة وإصلاح</div>
@@ -74,7 +74,7 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
 
 <section id="devices">
   <h2>أجهزة الصيانة</h2>
-  <div class="cards">
+  <div id="devicesGrid" class="cards">
     <div class="card">تلاجة</div>
     <div class="card">ديب فريزر</div>
     <div class="card">تكييف سبليت</div>
@@ -87,7 +87,7 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
 
 <section id="brands">
   <h2>الماركات</h2>
-  <div class="cards">
+  <div id="brandsGrid" class="cards">
     <div class="card"><b>LG</b></div>
     <div class="card"><b>Sharp</b></div>
     <div class="card"><b>Toshiba</b></div>
@@ -133,7 +133,7 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
 
 <section id="contact">
   <h2>تواصل معنا</h2>
-  <p style="text-align:center">نخدم القاهرة والجيزة</p>
+  <p id="contactDesc" style="text-align:center">نخدم القاهرة والجيزة</p>
   <p style="text-align:center">
     <a id="waLink" href="https://wa.me/201228654534" style="color:#1565c0">تواصل معنا على واتساب</a>
     <br>
@@ -167,12 +167,13 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
     <!-- Tab 1: Bookings -->
     <div id="tabBookings">
       <h2>الحجوزات</h2>
+      <button class="btn" onclick="loadBookings()" style="background:#424242; margin-bottom:10px;">تحديث البيانات</button>
       <div id="bookingsList"></div>
     </div>
 
     <!-- Tab 2: Site Settings -->
     <div id="tabSettings" style="display:none;">
-      <h2>تعديل بيانات الموقع</h2>
+      <h2>تعديل بيانات وإعدادات الموقع</h2>
       <form id="siteSettingsForm" style="display:grid;gap:12px">
         <label>عنوان الموقع الرئيسي:</label>
         <input id="inTitle" type="text" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;">
@@ -180,11 +181,23 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
         <label>الوصف الفرعي:</label>
         <input id="inSubtitle" type="text" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;">
 
+        <label>نص التواصل:</label>
+        <input id="inContactDesc" type="text" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;">
+
         <label>رابط واتساب (Wa.me):</label>
         <input id="inWa" type="text" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;">
 
         <label>رابط فيسبوك:</label>
         <input id="inFb" type="text" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;">
+
+        <label>الأجهزة (افصل بينها بفاصلة ,):</label>
+        <textarea id="inDevices" rows="2" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;"></textarea>
+
+        <label>الماركات (افصل بينها بفاصلة ,):</label>
+        <textarea id="inBrands" rows="2" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;"></textarea>
+        
+        <label>الخدمات (اكتب الخدمة ووصفها مفصولين بشرطة - وافصل بين الخدمات بفاصلة ,):</label>
+        <textarea id="inServices" rows="3" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;"></textarea>
 
         <button class="btn" type="submit">حفظ التعديلات</button>
       </form>
@@ -235,6 +248,10 @@ async function loadSiteSettings() {
         document.getElementById("siteSubtitle").textContent = data.subtitle;
         document.getElementById("inSubtitle").value = data.subtitle;
       }
+      if(data.contactDesc) {
+        document.getElementById("contactDesc").textContent = data.contactDesc;
+        document.getElementById("inContactDesc").value = data.contactDesc;
+      }
       if(data.wa) {
         document.getElementById("waLink").href = data.wa.startsWith('http') ? data.wa : "https://" + data.wa;
         document.getElementById("inWa").value = data.wa;
@@ -243,10 +260,56 @@ async function loadSiteSettings() {
         document.getElementById("fbLink").href = data.fb.startsWith('http') ? data.fb : "https://" + data.fb;
         document.getElementById("inFb").value = data.fb;
       }
+      if(data.devices) {
+        document.getElementById("inDevices").value = data.devices;
+        renderDevices(data.devices.split(',').map(item => item.trim()));
+      }
+      if(data.brands) {
+        document.getElementById("inBrands").value = data.brands;
+        renderBrands(data.brands.split(',').map(item => item.trim()));
+      }
+      if(data.services) {
+        document.getElementById("inServices").value = data.services;
+        renderServices(data.services.split(',').map(item => {
+          const parts = item.trim().split('-');
+          return { title: parts[0] || '', desc: parts[1] || '' };
+        }));
+      }
     }
   } catch (err) {
     console.error("Error loading settings:", err);
   }
+}
+
+function renderDevices(list) {
+  const grid = document.getElementById("devicesGrid");
+  grid.innerHTML = "";
+  list.forEach(item => {
+    if(item) {
+      grid.innerHTML += `<div class="card">${item}</div>`;
+    }
+  });
+}
+
+function renderBrands(list) {
+  const grid = document.getElementById("brandsGrid");
+  grid.innerHTML = "";
+  list.forEach(item => {
+    if(item) {
+      grid.innerHTML += `<div class="card"><b>${item}</b></div>`;
+    }
+  });
+  grid.insertAdjacentHTML('afterend', '<p style="text-align:center;margin-top:12px">نخدم القاهرة والجيزة فقط</p>');
+}
+
+function renderServices(list) {
+  const grid = document.getElementById("servicesGrid");
+  grid.innerHTML = "";
+  list.forEach(item => {
+    if(item.title) {
+      grid.innerHTML += `<div class="card"><b>${item.title}</b>${item.desc}</div>`;
+    }
+  });
 }
 
 // Save settings to Firestore
@@ -255,14 +318,39 @@ document.getElementById("siteSettingsForm").addEventListener("submit", async (e)
   const m = document.getElementById("settingsMsg");
   m.textContent = "جاري الحفظ...";
   try {
+    const devicesText = document.getElementById("inDevices").value;
+    const brandsText = document.getElementById("inBrands").value;
+    const servicesText = document.getElementById("inServices").value;
+    
     await setDoc(doc(db, "settings", "site"), {
       title: document.getElementById("inTitle").value,
       subtitle: document.getElementById("inSubtitle").value,
+      contactDesc: document.getElementById("inContactDesc").value,
       wa: document.getElementById("inWa").value,
-      fb: document.getElementById("inFb").value
+      fb: document.getElementById("inFb").value,
+      devices: devicesText,
+      brands: brandsText,
+      services: servicesText
     });
+    
     m.textContent = "تم حفظ التعديلات بنجاح!";
-    loadSiteSettings();
+    
+    // Update UI immediately
+    if(document.getElementById("inTitle").value) document.getElementById("siteTitle").textContent = document.getElementById("inTitle").value;
+    if(document.getElementById("inSubtitle").value) document.getElementById("siteSubtitle").textContent = document.getElementById("inSubtitle").value;
+    if(document.getElementById("inContactDesc").value) document.getElementById("contactDesc").textContent = document.getElementById("inContactDesc").value;
+    if(document.getElementById("inWa").value) document.getElementById("waLink").href = document.getElementById("inWa").value.startsWith('http') ? document.getElementById("inWa").value : "https://" + document.getElementById("inWa").value;
+    if(document.getElementById("inFb").value) document.getElementById("fbLink").href = document.getElementById("inFb").value.startsWith('http') ? document.getElementById("inFb").value : "https://" + document.getElementById("inFb").value;
+    
+    if(devicesText) renderDevices(devicesText.split(',').map(item => item.trim()));
+    if(brandsText) renderBrands(brandsText.split(',').map(item => item.trim()));
+    if(servicesText) {
+      renderServices(servicesText.split(',').map(item => {
+        const parts = item.trim().split('-');
+        return { title: parts[0] || '', desc: parts[1] || '' };
+      }));
+    }
+
   } catch (err) {
     m.textContent = "حدث خطأ أثناء الحفظ.";
     console.error(err);
@@ -303,7 +391,7 @@ document.getElementById("admLogout").onclick = () => signOut(auth);
 
 async function loadBookings() {
   const list = document.getElementById("bookingsList");
-  list.innerHTML = "جاري التحميل...";
+  list.innerHTML = "جاري تحميل الحجوزات...";
   try {
     const snap = await getDocs(query(collection(db, "bookings"), orderBy("createdAt", "desc")));
     if (snap.empty) { list.innerHTML = "مفيش حجوزات لسه"; return; }
@@ -327,7 +415,7 @@ async function loadBookings() {
       sel.onchange = async () => { await updateDoc(doc(db, "bookings", sel.dataset.id), { status: sel.value }); };
     });
   } catch (err) {
-    list.innerHTML = "مش مصرح لك تشوف الحجوزات";
+    list.innerHTML = "مش مصرح لك تشوف الحجوزات أو حدث خطأ";
     console.error(err);
   }
 }
@@ -335,8 +423,7 @@ async function loadBookings() {
 onAuthStateChanged(auth, (user) => {
   if (user) { loginBox.style.display = "none"; dashBox.style.display = "block"; loadBookings(); }
   else { loginBox.style.display = "block"; dashBox.style.display = "none"; }
-}
-);
+});
 </script>
 
 </body>
