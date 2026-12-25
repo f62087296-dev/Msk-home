@@ -227,6 +227,10 @@ window.showTab = function(tabName) {
   document.getElementById('tabBookings').style.display = tabName === 'bookings' ? 'block' : 'none';
   document.getElementById('tabSettings').style.display = tabName === 'settings' ? 'block' : 'none';
   document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.toggle('active', btn.textContent.includes(tabName === 'bookings' ? 'الحجوزات' : 'إعدادات')));
+  
+  if (tabName === 'settings') {
+    loadSiteSettings();
+  }
 };
 
 window.addEventListener("load", () => {
