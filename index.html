@@ -258,11 +258,11 @@ async function loadSiteSettings() {
       }
       if(data.wa) {
         document.getElementById("waLink").href = data.wa.startsWith('http') ? data.wa : "https://" + data.wa;
-        document.getElementById("inWa").value = data.wa;
+        document.getElementById("inWa").value = data.whatsapp;
       }
       if(data.fb) {
         document.getElementById("fbLink").href = data.fb.startsWith('http') ? data.fb : "https://" + data.fb;
-        document.getElementById("inFb").value = data.fb;
+        document.getElementById("inFb").value = data.facebook;
       }
       if(data.devices) {
         document.getElementById("inDevices").value = data.devices;
