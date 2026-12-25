@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSK للتكييف والتبريد والصيانة</title>
+<meta property="og:title" content="MSK للتكييف والتبريد والصيانة">
+<meta property="og:description" content="مركز معتمد لصيانة الأجهزة المنزلية وإصلاح الأعطال في القاهرة والجيزة.">
+<meta property="og:image" content="logo.jpg">
+<meta property="og:type" content="website">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial,sans-serif}
 body{background:#fff;color:#12324a;line-height:1.7}
 #splash{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s}
 #splash.hide{opacity:0;pointer-events:none}
 #splash .circle{width:210px;height:210px;border-radius:50%;border:6px solid #1e90ff;display:flex;align-items:center;justify-content:center;background:#eaf6ff}
-#splash .txt{font-size:54px;font-weight:bold;color:#1565c0}
-#splash .snow{font-size:42px;color:#4fc3f7;margin-top:14px}
-#splash p{margin-top:8px;color:#1565c0;font-size:18px;text-align:center;padding:0 20px}
+#splash img{max-width:140px;max-height:140px;object-fit:contain}
+#splash p{margin-top:14px;color:#1565c0;font-size:18px;text-align:center;padding:0 20px}
 header{background:#fff;box-shadow:0 2px 10px rgba(30,144,255,.15);position:sticky;top:0;z-index:50;padding:10px 12px}
 .logoRow{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:8px}
 .logoText{font-size:30px;font-weight:bold;color:#1565c0}
@@ -34,15 +37,14 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
 <body>
 
 <div id="splash">
-  <div class="circle"><span class="txt">MSK</span></div>
-  <div class="snow">❄</div>
-  <p>خبرة أكثر من 15 عامًا في خدمتكم</p>
+  <div class="circle"><img src="logo.jpg" alt="MSK Logo"></div>
+  <p>خبرة أكثر من 15 عاماً في خدمتكم</p>
 </div>
 
 <header>
   <div class="logoRow">
-    <img src="logo.jpg" alt="" class="logoImg hidden" id="logoImage">
-    <span class="logoText" id="logoText">MSK</span>
+    <img src="logo.jpg" alt="MSK Logo" class="logoImg">
+    <span class="logoText">MSK</span>
     <span style="color:#4fc3f7;font-size:22px">❄</span>
   </div>
   <nav>
@@ -58,7 +60,7 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
 <div class="hero" id="home">
   <h1>MSK للتكييف والتبريد والصيانة</h1>
   <p>مركز معتمد لصيانة الأجهزة المنزلية وإصلاح جميع الأعطال</p>
-  <p>خبرة أكثر من 15 عامًا • مهندسون متخصصون خريجو السيليزيان دون بوسكو</p>
+  <p>خبرة أكثر من 15 عاماً • مهندسون متخصصون خريجو السيليزيان دون بوسكو</p>
   <button class="btn" onclick="location.hash='#booking'">احجز الآن</button>
 </div>
 
