@@ -1,4 +1,4 @@
-<!DOCTYPEhtml>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -30,6 +30,8 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
 .card{background:#f1faff;border:1px solid #cdeafc;border-radius:16px;padding:18px;text-align:center}
 .card b{display:block;color:#1565c0;margin-bottom:6px}
 #booking input,#booking select,#booking textarea{background:#e3f4ff;color:#12324a;border:1px solid #b9e2fb;border-radius:12px;padding:13px;font-size:16px;width:100%}
+.admin-tab-btn{padding:10px 20px;background:#e3f4ff;border:none;border-radius:10px;cursor:pointer;font-weight:bold;color:#1565c0}
+.admin-tab-btn.active{background:#1e90ff;color:#fff}
 </style>
 </head>
 <body>
@@ -54,8 +56,8 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
 </header>
 
 <div class="hero" id="home">
-  <h1>MSK للتكييف والتبريد والصيانة</h1>
-  <p>مركز معتمد لصيانة الأجهزة المنزلية وإصلاح جميع الأعطال</p>
+  <h1 id="siteTitle">MSK للتكييف والتبريد والصيانة</h1>
+  <p id="siteSubtitle">مركز معتمد لصيانة الأجهزة المنزلية وإصلاح جميع الأعطال</p>
   <p>خبرة أكثر من 15 عاماً • مهندسون متخصصون خريجو السيليزيان دون بوسكو</p>
   <button class="btn" onclick="location.hash='#booking'">احجز الآن</button>
 </div>
@@ -132,7 +134,11 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
 <section id="contact">
   <h2>تواصل معنا</h2>
   <p style="text-align:center">نخدم القاهرة والجيزة</p>
-  <p style="text-align:center"><a href="https://wa.me/201228654534" style="color:#1565c0">تواصل معنا على واتساب</a></p>
+  <p style="text-align:center">
+    <a id="waLink" href="https://wa.me/201228654534" style="color:#1565c0">تواصل معنا على واتساب</a>
+    <br>
+    <a id="fbLink" href="https://facebook.com" style="color:#1565c0; margin-top: 10px; display: inline-block;">صفحتنا على فيسبوك</a>
+  </p>
 </section>
 
 <div style="text-align:center;padding:20px">
@@ -148,17 +154,49 @@ h2{color:#1565c0;margin-bottom:14px;text-align:center}
     <button class="btn" id="admLogin">دخول</button>
     <p id="admMsg" style="color:#c62828;margin-top:8px"></p>
   </div>
+  
   <div id="dashBox" style="display:none">
-    <h2>الحجوزات</h2>
+    <h2>لوحة التحكم</h2>
     <button class="btn" id="admLogout" style="margin:0 0 12px;background:#78909c">تسجيل خروج</button>
-    <div id="bookingsList"></div>
+    
+    <div style="display:flex; gap:10px; margin-bottom: 20px;">
+      <button class="admin-tab-btn active" onclick="showTab('bookings')">الحجوزات</button>
+      <button class="admin-tab-btn" onclick="showTab('settings')">إعدادات الموقع</button>
+    </div>
+
+    <!-- Tab 1: Bookings -->
+    <div id="tabBookings">
+      <h2>الحجوزات</h2>
+      <div id="bookingsList"></div>
+    </div>
+
+    <!-- Tab 2: Site Settings -->
+    <div id="tabSettings" style="display:none;">
+      <h2>تعديل بيانات الموقع</h2>
+      <form id="siteSettingsForm" style="display:grid;gap:12px">
+        <label>عنوان الموقع الرئيسي:</label>
+        <input id="inTitle" type="text" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;">
+        
+        <label>الوصف الفرعي:</label>
+        <input id="inSubtitle" type="text" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;">
+
+        <label>رابط واتساب (Wa.me):</label>
+        <input id="inWa" type="text" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;">
+
+        <label>رابط فيسبوك:</label>
+        <input id="inFb" type="text" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b9e2fb;background:#e3f4ff;color:#12324a;">
+
+        <button class="btn" type="submit">حفظ التعديلات</button>
+      </form>
+      <p id="settingsMsg" style="text-align:center;margin-top:12px;color:#1565c0"></p>
+    </div>
   </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, serverTimestamp, getDocs, doc, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDoc, setDoc, doc, serverTimestamp, getDocs, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const cfg = {
   apiKey: "AIzaSyAA6G8EOBAWKO-Y8Q1WHPUSRXAXgMzScZU",
@@ -172,8 +210,63 @@ const app = initializeApp(cfg);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+window.showTab = function(tabName) {
+  document.getElementById('tabBookings').style.display = tabName === 'bookings' ? 'block' : 'none';
+  document.getElementById('tabSettings').style.display = tabName === 'settings' ? 'block' : 'none';
+  document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.toggle('active', btn.textContent.includes(tabName === 'bookings' ? 'الحجوزات' : 'إعدادات')));
+};
+
 window.addEventListener("load", () => {
   setTimeout(() => document.getElementById("splash").classList.add("hide"), 1800);
+  loadSiteSettings();
+});
+
+// Load saved settings
+async function loadSiteSettings() {
+  try {
+    const docSnap = await getDoc(doc(db, "settings", "site"));
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      if(data.title) {
+        document.getElementById("siteTitle").textContent = data.title;
+        document.getElementById("inTitle").value = data.title;
+      }
+      if(data.subtitle) {
+        document.getElementById("siteSubtitle").textContent = data.subtitle;
+        document.getElementById("inSubtitle").value = data.subtitle;
+      }
+      if(data.wa) {
+        document.getElementById("waLink").href = data.wa.startsWith('http') ? data.wa : "https://" + data.wa;
+        document.getElementById("inWa").value = data.wa;
+      }
+      if(data.fb) {
+        document.getElementById("fbLink").href = data.fb.startsWith('http') ? data.fb : "https://" + data.fb;
+        document.getElementById("inFb").value = data.fb;
+      }
+    }
+  } catch (err) {
+    console.error("Error loading settings:", err);
+  }
+}
+
+// Save settings to Firestore
+document.getElementById("siteSettingsForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const m = document.getElementById("settingsMsg");
+  m.textContent = "جاري الحفظ...";
+  try {
+    await setDoc(doc(db, "settings", "site"), {
+      title: document.getElementById("inTitle").value,
+      subtitle: document.getElementById("inSubtitle").value,
+      wa: document.getElementById("inWa").value,
+      fb: document.getElementById("inFb").value
+    });
+    m.textContent = "تم حفظ التعديلات بنجاح!";
+    loadSiteSettings();
+  } catch (err) {
+    m.textContent = "حدث خطأ أثناء الحفظ.";
+    console.error(err);
+  }
 });
 
 document.getElementById("bookForm").addEventListener("submit", async (e) => {
@@ -186,7 +279,7 @@ document.getElementById("bookForm").addEventListener("submit", async (e) => {
       device: cDevice.value, brand: cBrand.value, preferredTime: cDate.value,
       fault: cFault.value, status: "جديد", createdAt: serverTimestamp()
     });
-    m.innerHTML = "تم استلام طلبك، هنتصل بيك قريب. للتواصل السريع: 01228654534 — <a href='https://wa.me/201228654534'>واتساب</a>";
+    m.textContent = "تم استلام طلبك، هنتصل بيك قريب. للتواصل السريع: 01228654534";
     e.target.reset();
   } catch (err) {
     m.textContent = "حصلت مشكلة، حاول تاني.";
@@ -242,7 +335,8 @@ async function loadBookings() {
 onAuthStateChanged(auth, (user) => {
   if (user) { loginBox.style.display = "none"; dashBox.style.display = "block"; loadBookings(); }
   else { loginBox.style.display = "block"; dashBox.style.display = "none"; }
-});
+}
+);
 </script>
 
 </body>
